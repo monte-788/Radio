@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Night Desk Radio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#4a3b34,#171211 70%);color:#f6e7c8;font:15px/1.4 system-ui,sans-serif;padding:24px 12px}
+.radio{max-width:760px;margin:30px auto 0;padding:22px;border-radius:44px 44px 22px 22px;background:repeating-linear-gradient(92deg,#0000 0 7px,#0000001c 7px 9px,#ffffff0a 9px 14px),linear-gradient(#9a5a30,#5c2f18);box-shadow:inset 0 2px 2px #fff5,inset 0 -6px 10px #0007,0 25px 50px #000a;position:relative}
+.feet{max-width:620px;margin:auto;display:flex;justify-content:space-between}.feet i{width:70px;height:16px;background:#2a170d;border-radius:0 0 14px 14px}
+h1{font:italic 700 1.7rem Georgia,serif;text-align:center;margin:0 0 14px;color:#f3d38b;text-shadow:0 2px 2px #000}
+.top{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.grille{border-radius:18px;border:5px solid #c9a45c;min-height:210px;background:radial-gradient(circle,#120d0a 35%,#0000 40%) 0 0/10px 10px,linear-gradient(135deg,#8c7658,#51422f)}
+.on-air .grille{animation:hum .9s ease-in-out infinite alternate}@keyframes hum{to{filter:brightness(1.18)}}
+.dial{border-radius:18px;border:5px solid #c9a45c;background:linear-gradient(#fff0c4,#e9bd6a);color:#3b2412;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:inset 0 0 30px #a5641f99}
+.scale{position:relative;height:54px;background:repeating-linear-gradient(90deg,#3b2412 0 2px,#0000 2px 5%) bottom/100% 18px no-repeat;border-bottom:2px solid #3b2412}
+.nums{display:flex;justify-content:space-between;font:700 .8rem Georgia,serif}
+#needle{position:absolute;top:0;bottom:-6px;width:4px;background:#c4271b;border-radius:2px;left:5%;transition:left .6s cubic-bezier(.3,1.4,.5,1)}
+#name{font:700 1.35rem Georgia,serif;text-align:center;margin:0}
+#status{text-align:center;margin:0;min-height:2.8em}
+#lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#6b2a1c;margin-right:6px}.on-air #lamp{background:#ff4326;box-shadow:0 0 12px #ff4326}
+.bands,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.bands{margin:18px 0 12px}
+button,input[type=number]{font:inherit;color:#f6e7c8;border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(#4b3a30,#241a14);box-shadow:0 4px 0 #120b07,inset 0 1px 0 #fff3}
+button{cursor:pointer}button:active,button.on{transform:translateY(3px);box-shadow:0 1px 0 #120b07}
+button.on{background:linear-gradient(#ffe3a0,#d69b3c);color:#2c1a0b;font-weight:700}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bands button{flex:1;min-width:140px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.panel{background:#1d130dcc;border-radius:16px;padding:14px;margin-top:12px}
+.controls{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap}
+#play{width:84px;height:84px;border-radius:50%;font-size:1.7rem;border:5px solid #c9a45c;padding:0}
+.knobwrap{text-align:center}
+#knob{width:84px;height:84px;border-radius:50%;margin:0 auto 6px;border:5px solid #c9a45c;background:radial-gradient(circle,#55433a,#1c130e);position:relative}
+#knob:after{content:"";position:absolute;left:35px;top:5px;width:4px;height:22px;background:#ffe3a0;transform-origin:2px 32px;transform:rotate(var(--a,27deg))}
+input[type=range]{accent-color:#e0aa4c;width:170px}
+h2{font:700 1rem Georgia,serif;text-align:center;margin:0 0 10px}
+#clock{font:700 2rem ui-monospace,monospace;color:#ffb347;text-align:center;margin:10px 0 0;text-shadow:0 0 10px #ff8c0099}
+#timerNote{text-align:center;margin:4px 0 0}input[type=number]{width:100px}
+a{color:#ffd98a}#news{text-align:center;margin:10px 0 0}
+@media(max-width:560px){.top{grid-template-columns:1fr}.grille{min-height:100px}.radio{padding:14px;border-radius:28px 28px 18px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}.fill{fill:currentColor;stroke:none}
+.bands button{display:flex;gap:8px;align-items:center;justify-content:center}
+#play svg{width:34px;height:34px}
+header{position:relative;padding:0 48px}
+#more{position:absolute;right:0;top:-4px;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center}
+dialog{margin:12px 12px auto auto;width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;color:#f6e7c8;background:#2a1b12;border:3px solid #c9a45c;border-radius:18px;padding:14px}
+dialog::backdrop{background:#0009}
+dialog h2{display:flex;gap:8px;justify-content:center;align-items:center}
+dialog section{border-top:1px solid #ffffff22;padding:14px 0 4px}
+select,input[type=time]{font:inherit;color:#f6e7c8;background:#241a14;border:1px solid #c9a45c;border-radius:9px;padding:9px;color-scheme:dark;max-width:100%}
+label.opt{display:flex;justify-content:space-between;gap:12px;padding:8px 0}label.opt input{width:22px;height:22px;accent-color:#e0aa4c}
+#alarmNote{text-align:center;margin:8px 0 0}
+#badges{text-align:center;color:#ffb347;min-height:1.4em;margin:8px 0 0}
+#dim{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000;opacity:.9;z-index:9}#dim::backdrop{background:transparent}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5c2f18">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="radio" id="radio">
+<header><h1>Night Desk Radio</h1><button id="more" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="12" cy="5" r="2"/><circle class="fill" cx="12" cy="12" r="2"/><circle class="fill" cx="12" cy="19" r="2"/></svg></button></header>
+<div class="top"><div class="grille" aria-hidden="true"></div>
+<div class="dial"><div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+<div class="scale" aria-hidden="true"><div id="needle"></div></div>
+<p id="name"></p><p><span id="lamp"></span><span id="status" aria-live="polite">Press play.</span></p></div></div>
+<div class="bands" id="bands"></div>
+<div class="panel"><div class="row" id="stations"></div><p id="news" hidden>P4 Halland mixes local news with music and talk. <a href="https://sverigesradio.se/halland" target="_blank" rel="noopener">Read Halland news</a></p></div>
+<div class="panel controls"><button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5l12 7-12 7z"/></svg></button>
+<div class="knobwrap"><div id="knob" aria-hidden="true"></div><label for="vol">Volume</label><br><input type="range" id="vol" min="0" max="100" value="60"></div></div>
+<audio id="audio" preload="none"></audio>
+<p id="badges"></p></div>
+<div class="feet"><i></i><i></i></div>
+<dialog id="menu" aria-label="Menu">
+<div class="row" style="justify-content:flex-end"><button id="close">Close</button></div>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Sleep timer</h2><div class="row" id="presets">
+      <button data-min="15">15 min</button><button data-min="30">30 min</button>
+      <button data-min="45">45 min</button><button data-min="60">1 hour</button>
+      <button data-min="90">90 min</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input type="number" id="mins" min="1" max="720" placeholder="Minutes" aria-label="Custom minutes">
+      <button id="start">Start custom</button>
+      <button id="cancel">Cancel timer</button>
+    </div>
+    <div id="clock">--:--</div>
+    <p id="timerNote">The volume fades out during the last minute.</p></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>Wake-up alarm</h2><div class="row"><input type="time" id="at" value="07:00" aria-label="Alarm time"><select id="wake" aria-label="Alarm station"></select><button id="arm">Set alarm</button></div>
+<p id="alarmNote">Keep this app open, the device awake and charging.</p></section>
+<section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</h2><label class="opt">Dim screen after 90 seconds<input type="checkbox" id="optDim" checked></label><label class="opt">Buzz while buffering<input type="checkbox" id="optBuzz" checked></label></section>
+</dialog>
+<dialog id="dim" aria-label="Screen dimmed. Touch to wake."></dialog>
+<script>
+const sm = id => "https://ice1.somafm.com/" + id + "-128-mp3";
+const sr = id => "https://sverigesradio.se/topsy/direkt/srapi/" + id + ".mp3";
+const bands = [
+ ["Relax", [["Instrumental hip hop",sm("fluid")],["Chill beats",sm("groovesalad")],["Ambient sleep",sm("dronezone")],["Mellow vocals",sm("lush")],["Vaporwave",sm("vaporwaves")],["Deep space",sm("deepspaceone")]]],
+ ["Live music", [["KEXP Seattle","https://kexp.streamguys1.com/kexp160.aac"],["Sveriges Radio P3",sr(164)],["Sveriges Radio P2",sr(163)]]],
+ ["Halland news", [["P4 Halland",sr(220)]]]
+];
+const bandIcons = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 9h7M7 12h7M7 15h4"/></svg>'];
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5l12 7-12 7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let band = 0, shown = 0, current = 0, endAt = null, tick = null;
+const station = () => bands[band][1][current];
+function button(text, on, click){
+  const b = document.createElement("button");
+  b.textContent = text; b.className = on ? "on" : ""; b.setAttribute("aria-pressed", on); b.onclick = click;
+  return b;
+}
+function draw(){
+  $("bands").replaceChildren(...bands.map((x, i) => button(x[0], i === shown, () => {
+    shown = i; if (i === 2) tune(2, 0); else draw();
+  })));
+  [...$("bands").children].forEach((b, i) => b.insertAdjacentHTML("afterbegin", bandIcons[i]));
+  $("stations").replaceChildren(...bands[shown][1].map((x, i) => button(x[0], shown === band && i === current, () => tune(shown, i))));
+  $("news").hidden = shown !== 2;
+  $("name").textContent = station()[0];
+  const all = bands.flatMap(x => x[1]);
+  $("needle").style.left = 4 + all.indexOf(station()) / (all.length - 1) * 91 + "%";
+}
+function tune(b, i){ band = shown = b; current = i; draw(); start(); }
+function look(on){ $("radio").classList.toggle("on-air", on); }
+function button_play(playing){ $("play").innerHTML = playing ? PAUSE : PLAY; $("play").setAttribute("aria-label", playing ? "Pause" : "Play"); }
+function start(){
+  look(false); queueBuzz(); audio.src = station()[1];
+  $("status").textContent = "Tuning in…"; button_play(true);
+  audio.play().catch(e => { if (e.name !== "AbortError") fail(); });
+}
+function stop(){ quiet(); audio.pause(); audio.removeAttribute("src"); audio.load(); look(false); button_play(false); $("status").textContent = "Paused"; }
+function fail(){ quiet(); look(false); button_play(false); $("status").textContent = "No signal. Try another station."; if (waking) ring(); }
+audio.onplaying = () => { quiet(); waking = false; look(true); $("status").textContent = "On air"; };
+audio.onwaiting = () => { queueBuzz(); look(false); $("status").textContent = "Buffering…"; };
+audio.onerror = () => { if (audio.getAttribute("src")) fail(); };
+$("play").onclick = () => audio.getAttribute("src") && !audio.paused ? stop() : start();
+function volume(){ audio.volume = $("vol").value / 100; $("knob").style.setProperty("--a", ($("vol").value * 2.7 - 135) + "deg"); }
+$("vol").oninput = volume; volume();
+function stopTimer(message){
+  clearInterval(tick);
+  endAt = null;
+  setTimeout(badges);
+  $("clock").textContent = "--:--";
+  $("timerNote").textContent = message;
+  document.querySelectorAll("#presets button").forEach(b => b.classList.remove("on"));
+  audio.volume = $("vol").value / 100;
+}
+
+function startTimer(min){
+  if (!(min > 0 && min <= 720)) { $("timerNote").textContent = "Enter between 1 and 720 minutes."; return; }
+  stopTimer("Music will fade out and pause when the timer ends.");
+  endAt = Date.now() + min * 60000;
+  tick = setInterval(update, 500);
+  badges();
+  update();
+}
+
+function update(){
+  const left = Math.max(0, endAt - Date.now());
+  const s = Math.ceil(left / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  const pad = n => String(n).padStart(2, "0");
+  $("clock").textContent = (h ? h + ":" : "") + pad(m) + ":" + pad(s % 60);
+  audio.volume = $("vol").value / 100 * Math.min(1, left / 60000);
+  if (!left) {
+    stop();
+    stopTimer("Timer finished. Sleep well.");
+  }
+}
+
+document.querySelectorAll("#presets button").forEach(b => b.onclick = () => {
+  startTimer(+b.dataset.min);
+  b.classList.add("on");
+});
+$("start").onclick = () => startTimer(+$("mins").value);
+$("cancel").onclick = () => stopTimer("Timer cancelled.");
+
+// Buzz: short, soft, repeated while the stream is loading
+let ctx, buzzTimer = null, ringTimer = null, waking = false, alarmAt = null, idle, lock = null;
+function unlock(){ try { ctx ??= new AudioContext(); ctx.resume(); } catch {} }
+function buzz(loud){
+  if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = "sawtooth"; o.frequency.value = loud ? 660 : 110;
+  g.gain.setValueAtTime(loud ? .25 : .06 * audio.volume, t); g.gain.linearRampToValueAtTime(0, t + .25);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .25);
+}
+function queueBuzz(){
+  if (buzzTimer || !$("optBuzz").checked) return;
+  const again = () => { buzz(false); buzzTimer = setTimeout(again, 1500); };
+  buzzTimer = setTimeout(again, 300);
+}
+function quiet(){ clearTimeout(buzzTimer); buzzTimer = null; }
+// Backup beeps if the alarm station can't play
+function ring(){ if (!ringTimer) ringTimer = setInterval(() => buzz(true), 800); $("status").textContent = "Wake up! Touch to stop the beeping."; }
+function hush(){ clearInterval(ringTimer); ringTimer = null; waking = false; }
+
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+bands.forEach((x, b) => x[1].forEach((s, i) => $("wake").add(new Option(s[0], b + "," + i))));
+$("wake").value = "2,0";
+const saved = load("alarm", null);
+if (saved) { $("at").value = saved.time; $("wake").value = saved.station; if (saved.at > Date.now()) alarmAt = saved.at; }
+["optDim", "optBuzz"].forEach(id => {
+  $(id).checked = load(id, true);
+  $(id).onchange = () => { save(id, $(id).checked); if (!$("optBuzz").checked) quiet(); poke(); };
+});
+function badges(){
+  const t = [];
+  if (endAt) t.push("Sleep timer on");
+  if (alarmAt) t.push("Alarm " + $("at").value);
+  $("badges").textContent = t.join(" · ");
+  $("arm").textContent = alarmAt ? "Cancel alarm" : "Set alarm";
+}
+async function keepAwake(){
+  try {
+    if (alarmAt && !document.hidden) { if (!lock || lock.released) lock = await navigator.wakeLock.request("screen"); }
+    else if (lock) { await lock.release(); lock = null; }
+  } catch {}
+}
+$("arm").onclick = () => {
+  if (alarmAt) { alarmAt = null; save("alarm", null); $("alarmNote").textContent = "Alarm cancelled."; }
+  else {
+    if (!$("at").value) { $("alarmNote").textContent = "Pick a time first."; return; }
+    const [h, m] = $("at").value.split(":").map(Number), d = new Date();
+    d.setHours(h, m, 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1);
+    alarmAt = d.getTime(); save("alarm", { at: alarmAt, time: $("at").value, station: $("wake").value });
+    $("alarmNote").textContent = "Alarm set. Keep this app open, the device awake and charging.";
+  }
+  badges(); keepAwake();
+};
+$("at").onchange = $("wake").onchange = () => { if (alarmAt) { alarmAt = null; save("alarm", null); badges(); keepAwake(); $("alarmNote").textContent = "Changed. Press Set alarm again."; } };
+setInterval(() => {
+  if (!alarmAt || Date.now() < alarmAt) return;
+  const late = Date.now() - alarmAt;
+  alarmAt = null; save("alarm", null); badges(); keepAwake();
+  if (late > 600000) { $("alarmNote").textContent = $("status").textContent = "Alarm was missed while the device slept."; return; }
+  stopTimer("The volume fades out during the last minute.");
+  if ($("dim").open) $("dim").close();
+  if ($("menu").open) $("menu").close();
+  if (+$("vol").value < 30) $("vol").value = 40;
+  volume(); waking = true;
+  tune(...$("wake").value.split(",").map(Number));
+  setTimeout(() => { if (waking) ring(); }, 15000);
+  poke();
+}, 1000);
+
+// Auto dim
+function poke(){
+  clearTimeout(idle);
+  if ($("optDim").checked) idle = setTimeout(() => { if (!$("dim").open) $("dim").showModal(); }, 90000);
+}
+$("dim").onclick = () => { $("dim").close(); poke(); };
+$("dim").onclose = poke;
+["pointerdown", "keydown", "input", "wheel", "touchmove"].forEach(n => addEventListener(n, () => { unlock(); hush(); if (!$("dim").open) poke(); }, { passive: true }));
+addEventListener("click", unlock, true);
+document.addEventListener("visibilitychange", keepAwake);
+$("more").onclick = () => $("menu").showModal();
+$("close").onclick = () => $("menu").close();
+$("menu").onclick = e => { if (e.target === $("menu")) { const r = $("menu").getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("menu").close(); } };
+draw(); badges(); keepAwake(); poke();
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
